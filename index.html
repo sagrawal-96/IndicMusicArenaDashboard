@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IASNLP Analytics Dashboard</title>
+    <style>
+        body { margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; display: flex; height: 100vh; overflow: hidden; background: #1e1e1e; color: white; }
+        .sidebar { width: 280px; background: #252526; border-right: 1px solid #333; display: flex; flex-direction: column; z-index: 10; box-shadow: 2px 0 5px rgba(0,0,0,0.2); }
+        .sidebar h2 { padding: 20px; margin: 0; font-size: 18px; text-align: center; border-bottom: 1px solid #333; background: #1e1e1e; color: #00d2ff; letter-spacing: 1px; }
+        .nav-btn { background: none; border: none; color: #cccccc; padding: 16px 20px; text-align: left; font-size: 15px; cursor: pointer; transition: 0.2s; border-bottom: 1px solid #333; }
+        .nav-btn:hover { background: #333333; color: white; }
+        .nav-btn.active { background: #094771; color: white; border-left: 4px solid #00d2ff; padding-left: 16px; font-weight: bold; }
+        .content { flex: 1; display: flex; flex-direction: column; background: #ffffff; }
+        iframe { width: 100%; height: 100%; border: none; }
+        .footer { padding: 15px; text-align: center; font-size: 12px; color: #666; margin-top: auto; border-top: 1px solid #333; }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <h2>📊 MASTER DASHBOARD</h2>
+        <div style="padding: 15px; text-align: center; font-size: 13px; color: #aaa; border-bottom: 1px solid #333; margin-bottom: 5px;">
+            <b>Problem Statement:</b><br>IndicMusicArena: A Multi-Modal Valence Benchmark
+        </div>
+        
+        <!-- Tab Navigation Buttons -->
+        <button class="nav-btn active" onclick="loadTab(this, 'pipeline_report.html')">⚙️ Architecture & Pipeline</button>
+        <button class="nav-btn" onclick="loadTab(this, 'asr_report.html')">📄 ASR Research Report</button>
+        <button class="nav-btn" onclick="loadTab(this, 'dataset_info.html')">🗄️ Dataset Schema & Info</button>
+        <button class="nav-btn" onclick="loadTab(this, 'song_trajectory_plot.html')">📈 Song Trajectory & V/A Dash</button>
+        <button class="nav-btn" onclick="loadTab(this, 'nested_va_viewer.html')">🎵 Nested Song Paragraphs</button>
+        <button class="nav-btn" onclick="loadTab(this, 'acoustic_emotion_plot.html')">🌍 Global Emotion Space (Paragraphs)</button>
+        <button class="nav-btn" onclick="loadTab(this, 'global_song_emotion_plot.html')">🌌 Global Emotion Space (Songs)</button>
+        <button class="nav-btn" onclick="loadTab(this, 'va_dataset_table.html')">📋 Full VA Dataset Table</button>
+        
+        <!-- Embedded Google Doc -->
+        <button class="nav-btn" onclick="loadTab(this, 'https://docs.google.com/document/d/190ksNZ9aihtMnia6JbFPx-rZTEG_Y0YH-oueVV_4R48/preview')">📑 Research Paper (Google Doc)</button>
+        <button class="nav-btn" onclick="loadTab(this, 'https://docs.google.com/presentation/d/1fN1itvWuKhYR8baWoVNJMjRq82hL89hi/preview')">📽️ Project Presentation (PPT)</button>
+        
+        <div class="footer">Hybrid Acoustic MER Pipeline<br>v1.0.0</div>
+    </div>
+    
+    <div class="content">
+        <!-- The active tab is loaded here -->
+        <iframe id="main-frame" src="asr_report.html"></iframe>
+    </div>
+
+    <script>
+        function loadTab(btn, url) {
+            // Update iframe src to load the new HTML file
+            document.getElementById('main-frame').src = url;
+            
+            // Remove active state from all buttons
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            
+            // Set active state on the clicked button
+            btn.classList.add('active');
+        }
+    </script>
+</body>
+</html>
